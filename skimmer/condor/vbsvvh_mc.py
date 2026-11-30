@@ -1502,6 +1502,13 @@ nanoaodv15_run3_bkg_twz = [
     DBSSample(dataset="/TWZ-TtoLNu-WtoLNu-Zto2L-DR1_TuneCP5_13p6TeV_amcatnlo-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM"),
 ]
 
+# Run3 Summer24 gluon-fusion ZH, H->ZZ->4L filter: the gg->ZH counterpart of qq ZH-Hto2Z_Fil-4L
+# (nanoaodv15_run3_bkg_zh4l). Different production mode from it and from GluGluH-Hto2Zto4L, so no
+# double counting. Skimmed in v55 with the v54 configuration (4LepExtra) and linked into v54.
+nanoaodv15_run3_bkg_ggzh4l = [
+    DBSSample(dataset="/GluGluZH-Hto2Z_Fil-4L_Par-M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8/RunIII2024Summer24NanoAODv15-150X_mcRun3_2024_realistic_v2-v2/NANOAODSIM"),
+]
+
 
 nanoaodv15_run2_sig = [
 

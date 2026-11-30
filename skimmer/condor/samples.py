@@ -3,7 +3,7 @@ from vbsvvh_data import nanoaodv15_run3_data, nanoaodv15_run2_data, nanoaodv15_r
 from vbsvvh_mc import nanoaodv15_run2_bkg, nanoaodv15_run2_sig, nanoaodv15_run3_bkg, nanoaodv15_run3_sig
 from vbsvvh_mc import nanoaodv15_run2_bkg_dy_htbinned, nanoaodv15_run2_bkg_dy_jetbinned
 from vbsvvh_mc import nanoaodv15_run2_bkg_zz4l, nanoaodv15_run3_bkg_ggzz4l
-from vbsvvh_mc import nanoaodv15_run3_bkg_zh4l, nanoaodv15_run2_bkg_zh4l, nanoaodv15_run2_bkg_ttz_lowmass, nanoaodv15_run3_bkg_twz
+from vbsvvh_mc import nanoaodv15_run3_bkg_zh4l, nanoaodv15_run2_bkg_zh4l, nanoaodv15_run2_bkg_ttz_lowmass, nanoaodv15_run3_bkg_twz, nanoaodv15_run3_bkg_ggzh4l
 from vbsvvh_hh import nanoaodv15_run3_bkg_hh, nanoaodv13_run3_bkg_hh_bbtautau
 import vbsvvh_v14
 from vbsvvh_vjets import nanoaodv15_run2_bkg_znunu_ht, nanoaodv15_run3_bkg_vjets_ht
@@ -117,6 +117,12 @@ SAMPLE_REGISTRY = {
     # Channel-matrix row mirrors the Run2 one (2Lep+/3Lep/4Lep only). v53.
     "run3_bkg_twz": {
         "samples": nanoaodv15_run3_bkg_twz,
+        "metadata": {"run": "Run3", "type": "Bkg", "nano": "v15"},
+    },
+    # Summer24 gg->ZH, H->ZZ->4L filter (gg counterpart of run3_bkg_zh4l; no overlap with it or
+    # with ggH GluGluH-Hto2Zto4L). No matrix row, like ZH-Hto2Z. v55 = 4LepExtra, linked into v54.
+    "run3_bkg_ggzh4l": {
+        "samples": nanoaodv15_run3_bkg_ggzh4l,
         "metadata": {"run": "Run3", "type": "Bkg", "nano": "v15"},
     },
     # Di-Higgs. Summer24 NanoAODv15 -- same campaign as v30's Run3 Bkg, so these

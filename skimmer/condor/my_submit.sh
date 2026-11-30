@@ -55,6 +55,11 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #       --channels 4LepExtra --version v54 --pack-size 6 --cpus-per-subjob 1
 # See launch_v54.sbatch (dry-run gated). 646 tasks (10 = INVALID DY PTLL -> 0 jobs) / 4431 jobs.
 
+# v55 (2026-11-30) -- Summer24 GluGluZH-Hto2Z_Fil-4L (new group run3_bkg_ggzh4l) in the v54 configuration
+# (4LepExtra, same binary bc0fbfe8). Linked into VBSVVH_skim_v54 + its Summer24for2025 alias.
+#   python3 submit.py --samples run3_bkg_ggzh4l --channels 4LepExtra --version v55 --pack-size 6 --cpus-per-subjob 1
+# See launch_v55.sbatch (dry-run gated). 1 dataset / 1 job.
+
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
 # channels. Duplicate-CRAB-task files dropped via v14_dedup.json (v14_dup_audit.py).
