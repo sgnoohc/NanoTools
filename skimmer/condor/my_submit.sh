@@ -60,6 +60,13 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #   python3 submit.py --samples run3_bkg_ggzh4l --channels 4LepExtra --version v55 --pack-size 6 --cpus-per-subjob 1
 # See launch_v55.sbatch (dry-run gated). 1 dataset / 1 job.
 
+# v56 (2026-12-04) -- re-skim after the 2026-12-04 v14 index: 12 x 2023BPix HVV signal (regenerated) -> Sig,
+# + 6 data samples whose duplicate CRAB tasks the index removes -> their v42 channels. Replaces 12 v40 + 32 v42
+# dataset-channels (old ones moved to _superseded_hvv-reindex-20261204/, v56 linked in).
+#   python3 submit.py --samples v14_2022EE_data_reindex1204,v14_2023_data_reindex1204,v14_2023BPix_data_reindex1204,v14_2023BPix_sig_reindex1204 \
+#       --version v56 --pack-size 6 --cpus-per-subjob 1
+# See launch_v56.sbatch (staged-path + dry-run gated). 44 tasks.
+
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
 # channels. Duplicate-CRAB-task files dropped via v14_dedup.json (v14_dup_audit.py).

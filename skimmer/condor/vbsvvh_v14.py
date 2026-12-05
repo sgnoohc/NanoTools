@@ -55,6 +55,20 @@ SINCE_V42 = {
     "Data": lambda cat, s: cat == "MuonEG",
 }
 
+# Re-skimmed after the 2026-12-04 index (v56), exposed as *_reindex1204 groups:
+#  - Sig 2023BPix: the whole HVV signal scan was regenerated (new CRAB tasks 2026-12-01/03; the old
+#    2023BPix files were the wrong process). v40 read the old ones.
+#  - Data: the six samples whose duplicate CRAB tasks the new index removes by pinning the 2026-02-08
+#    resubmissions (v42 read both copies, ~898M events double counted). Their v14_dedup.json entries were
+#    removed with this index, since they kept the 2025 copies instead.
+# select(era, category, sname). Same metadata as the parent group, so tags line up with v40/v42.
+REINDEX_1204 = {
+    "Sig": lambda era, cat, s: era == "2023BPix",
+    "Data": lambda era, cat, s: (era, s) in {
+        ("2022EE", "JetMET_Run2022E"), ("2023", "Muon_Run2023Cv3"), ("2023", "Muon_Run2023Cv4"),
+        ("2023BPix", "EGamma_Run2023D"), ("2023BPix", "JetMET_Run2023D"), ("2023BPix", "Muon_Run2023D")},
+}
+
 _index_cache = None
 _staged_cache = None
 _dedup_cache = None
@@ -218,6 +232,13 @@ def get_groups():
                     samples,
                     {"run": f"Run3_{era}", "type": kind, "nano": "v14"},
                 )
+        for kind, select in REINDEX_1204.items():
+            samples = _samples_for(era, kind, lambda c, s, era=era, f=select: f(era, c, s))
+            if samples:
+                groups[f"v14_{era}_{kind.lower()}_reindex1204"] = (
+                    samples,
+                    {"run": f"Run3_{era}", "type": kind, "nano": "v14"},
+                )
     return groups
 
 
@@ -229,7 +250,7 @@ def summarize():
     for name, (samples, md) in sorted(get_groups().items()):
         nf = sum(len(s.get_files()) for s in samples)
         print(f"{name:24s} {len(samples):8d} {nf:9d}")
-        if not name.endswith("_since42"):   # subsets of the parent group
+        if not name.endswith(("_since42", "_reindex1204")):   # subsets of the parent group
             tot_s += len(samples); tot_f += nf
     print(f"{'TOTAL':24s} {tot_s:8d} {tot_f:9d}")
 

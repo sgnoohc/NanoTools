@@ -212,7 +212,7 @@ def get_datasets():
         },
         "2022EE" : {
             "JetMET": {
-                "JetMET_Run2022E": "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2022EE/JetMET/Run2022E-22Sep2023-v1_DAZSLE_PFNano",
+                "JetMET_Run2022E": "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2022EE/JetMET/Run2022E-22Sep2023-v1_DAZSLE_PFNano/260208_031014",
                 "JetMET_Run2022F": "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2022EE/JetMET/Run2022F-22Sep2023-v2_DAZSLE_PFNano",
                 "JetMET_Run2022G": "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2022EE/JetMET/Run2022G-22Sep2023-v2_DAZSLE_PFNano",
 
@@ -478,12 +478,12 @@ def get_datasets():
                     "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon1/Run2023C-22Sep2023_v2-v1_DAZSLE_PFNano",
                 ],
                 "Muon_Run2023Cv3": [
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon0/Run2023C-22Sep2023_v3-v1_DAZSLE_PFNano",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon0/Run2023C-22Sep2023_v3-v1_DAZSLE_PFNano/260208_033331",
                     "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon1/Run2023C-22Sep2023_v3-v1_DAZSLE_PFNano",
                 ],
                 "Muon_Run2023Cv4": [
                     "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon0/Run2023C-22Sep2023_v4-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon1/Run2023C-22Sep2023_v4-v2_DAZSLE_PFNano",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023/Muon1/Run2023C-22Sep2023_v4-v2_DAZSLE_PFNano/260208_033411",
                 ]
 
             },
@@ -685,25 +685,25 @@ def get_datasets():
         "2023BPix" : {
             "JetMET": {
                 "JetMET_Run2023D": [
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano"]
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_031159",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_031242",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_031322",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/JetMET1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_031403"]
                 },
             "EGamma": {
                 "EGamma_Run2023D": [
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano" 
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_030154",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_030238",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_030318",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/EGamma1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_030359" 
                     ]
             },
             "Muon": {
                 "Muon_Run2023D": [
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano",
-                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano"
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon0/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_032627",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon0/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_032709",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon1/Run2023D-22Sep2023_v1-v1_DAZSLE_PFNano/260208_032749",
+                    "/store/user/lpcpfnano/PFNano_Run3/25v2/sixie/data_2023BPix/Muon1/Run2023D-22Sep2023_v2-v1_DAZSLE_PFNano/260208_032832"
                     ]
             },
             "MuonEG": {
