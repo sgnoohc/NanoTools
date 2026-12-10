@@ -9,6 +9,7 @@ import vbsvvh_v14
 from vbsvvh_vjets import nanoaodv15_run2_bkg_znunu_ht, nanoaodv15_run3_bkg_vjets_ht
 from vbsvvh_ellis import nanoaodv15_run2_bkg_zz4l_extra, nanoaodv15_run2_bkg_vg2l, nanoaodv15_run3_bkg_vg2l
 from vbsvvh_parking import nanoaodv15_run3_data_parking
+from vbsvvh_zzz2223 import nanoaodv12_run3_data_2223, nanoaodv12_run3_bkg_2223
 
 
 # Temporary test group: just the new QCD-4Jets HT-100to200 Run3 Summer24 sample
@@ -121,6 +122,16 @@ SAMPLE_REGISTRY = {
     },
     # Summer24 gg->ZH, H->ZZ->4L filter (gg counterpart of run3_bkg_zh4l; no overlap with it or
     # with ggH GluGluH-Hto2Zto4L). No matrix row, like ZH-Hto2Z. v55 = 4LepExtra, linked into v54.
+    # ZZZ request 2026-12-10: 2022/2023 in the NanoAODv12 pairing (22Sep2023 data + Summer22/23 MC), for
+    # 4LepExtra. nano "v12" keeps the tags honest: Run3_{Data,Bkg}_v12_vNN_4LepExtra. See vbsvvh_zzz2223.py.
+    "run3_data_2223_v12": {
+        "samples": nanoaodv12_run3_data_2223,
+        "metadata": {"run": "Run3", "type": "Data", "nano": "v12"},
+    },
+    "run3_bkg_2223_v12": {
+        "samples": nanoaodv12_run3_bkg_2223,
+        "metadata": {"run": "Run3", "type": "Bkg", "nano": "v12"},
+    },
     "run3_bkg_ggzh4l": {
         "samples": nanoaodv15_run3_bkg_ggzh4l,
         "metadata": {"run": "Run3", "type": "Bkg", "nano": "v15"},

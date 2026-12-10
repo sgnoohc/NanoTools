@@ -67,6 +67,11 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #       --version v56 --pack-size 6 --cpus-per-subjob 1
 # See launch_v56.sbatch (staged-path + dry-run gated). 44 tasks.
 
+# v57 (2026-12-10) -- ZZZ request (k.mohrman): v54-style 4LepExtra for 2026 data + the 2022/2023 NanoAODv12 pairing
+# (22Sep2023 data + Summer22/22EE/23/23BPix MC; 17 INVALID MC swapped for newer -vN). Linked into v54 afterwards.
+#   python3 submit.py --samples run3_data_2026,run3_data_2223_v12,run3_bkg_2223_v12 --channels 4LepExtra --version v57 --pack-size 6 --cpus-per-subjob 1
+# See launch_v57.sbatch (dry-run gated). 251 datasets.
+
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
 # channels. Duplicate-CRAB-task files dropped via v14_dedup.json (v14_dup_audit.py).
