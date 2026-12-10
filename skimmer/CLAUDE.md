@@ -379,6 +379,24 @@ Missing any one aborts every job at runtime.
 **Always smoke-test one real file locally before submitting a new year.**
 
 ### Open items
+- **Unmerged branch `dynamic-nano-buffers`** (origin, 3 commits on top of tag `checkpoint-v54-20261126`;
+  worktree `/blue/avery/p.chang/work/skim/NanoTools_dynbuf`). Removes every Nano.h `*_MAX` limit: array buffers are
+  sized per input file in bytes of the on-disk type (`NanoCORE/NanoBuf.h`), read scalars that are wider on disk
+  than their member throw (`CheckScalarWidths`), and the generator emits the same scheme. Validated bit-identical
+  to `bc0fbfe8` on 12 runs; **no campaign uses it** (v55-v57 ran the production binary). Merging = rebuild + re-tar
+  on `vvh_skimmer`. Found on the way, NOT fixed: on NanoAODv15 the Nano accessors `Electron_jetIdx`,
+  `Electron_tightCharge`, `Muon_jetIdx` return wrong values (type mismatch) -- used only by the SS/ttH IDs and the
+  unused `MVATTH`, not by the VVH IDs the skims use. Regenerating Nano.h from v15 would fix it.
+- **v57 2022/2023 (official NanoAODv12) has no recomputed `Jet_jetId`.** The JSON recipe needs
+  `Jet_{ch,ne}Multiplicity`, which official v12 lacks (PFNano had them). The original v12 ID is kept as
+  `Jet_jetId_v12` -- the one that accepts only 27-29% of |eta|>3 jets (vs 86% recomputed, log 2026-10-18).
+  Either the analysis applies JME's v12 fix from the stored fractions, or the skimmer gets a v12-specific ID.
+  Pending the user's decision; collaborator to be told.
+- **`run3_sig` resolves to EMPTY file lists** since ~2026-12-10: SSH file discovery on `uaf-2.t2.ucsd.edu` fails
+  with "REMOTE HOST IDENTIFICATION HAS CHANGED" (`~/.ssh/known_hosts` line 2). Not touched -- confirm the key
+  rotation with UCSD before accepting it. Blocks any Summer24 private-signal campaign.
+- **Records outside git**: `log.md`, `condor/logs_vNN/` and `local_*/` are gitignored and live on /blue (no
+  backup); a nightly scron job copies their text records to `~/skim_records/` (home has snapshots).
 - **DELETE v39.** Superseded by v42. It is 95.6 % complete with 159 dataset-channels
   partial or missing, and partial event coverage is INVISIBLE to `check.py` — globbing it
   silently returns wrong statistics (e.g. ~20 % of TTto4Q in the affected channels).
