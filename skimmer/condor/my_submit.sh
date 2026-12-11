@@ -77,6 +77,11 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #   python3 submit.py --samples run3_bkg_2223_v12_ext1 --channels 4LepExtra --version v58 --pack-size 6 --cpus-per-subjob 1
 # See launch_v58.sbatch (dry-run gated). 9 datasets.
 
+# v59 (2026-12-10) -- every official-NanoAODv12 dataset of the ZZZ request (v57's 2022/23 + v58's ext1) re-skimmed with
+# binary 488b6172, which writes Jet_jetId for official v12 (stored ID + JME v12 correction). Replaces their v54 links.
+#   python3 submit.py --samples run3_data_2223_v12,run3_bkg_2223_v12,run3_bkg_2223_v12_ext1 --channels 4LepExtra --version v59 --pack-size 6 --cpus-per-subjob 1
+# See launch_v59.sbatch (dry-run gated). 216 datasets.
+
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
 # channels. Duplicate-CRAB-task files dropped via v14_dedup.json (v14_dup_audit.py).

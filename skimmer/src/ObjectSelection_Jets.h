@@ -20,6 +20,7 @@
 #include "utilities.h" // Utilities::Variables
 // ROOT
 #include "TBranch.h"
+#include "TLeaf.h"
 #include "TString.h"
 #include "TTree.h"
 
@@ -65,6 +66,22 @@ static inline void bindJetIdBranch(TTree *in_tree, TTree *out_tree,
     (*out_br)->SetAddress(buf);
 }
 
+// Official NanoAODv12 (2022/2023, e.g. Run3Summer22NanoAODv12, 22Sep2023 data) has no
+// Jet_{ch,ne}Multiplicity, so the JSON recipe cannot run. Its stored Jet_jetId (copied to
+// the output as Jet_jetId_v12) already equals the recipe except above |eta| 2.7, and its
+// TightLepVeto bit is 0 for every jet above |eta| 2.6. JME's v12 correction restores both
+// from fractions NanoAOD stores. Measured 2026-12-10 on 1.8M jets matched between v42
+// (PFNano, recipe) and v57 (official v12): tight 99.93-100%, TightLepVeto 98.9-100% per
+// |eta| bin. Returns the recipe's convention: 2*tight + 4*tightLepVeto (0, 2 or 6).
+// NOT for v14 PFNano: its stored ID is a different, broken one, and it has the multiplicities.
+static inline float correctedV12JetId(float eta, float neHEF, float neEmEF, UChar_t stored)
+{
+    const float aeta = std::fabs(eta);
+    const bool tight = (stored & 2) && (aeta <= 2.7f || (aeta <= 3.0f && neHEF < 0.99f) || (aeta > 3.0f && neEmEF < 0.4f));
+    const bool lepVeto = tight && (aeta > 2.7f || (stored & 4));
+    return 2.0f * tight + 4.0f * lepVeto;
+}
+
 class JetSelection : public ObjectSelection
 {
   public:
@@ -94,9 +111,17 @@ class JetSelection : public ObjectSelection
     Short_t FatJet_chMultiplicity_[JETID_NFATJET_MAX];
     Short_t FatJet_neMultiplicity_[JETID_NFATJET_MAX];
 
+    // Official NanoAODv12 only: its stored AK4 Jet_jetId (UChar_t). NanoCORE's accessor
+    // binds an int[] buffer and misreads UChar_t, so it is read through a shared buffer
+    // like the inputs above. Arbusto renames this input to Jet_jetId_v12 after initTree()
+    // and CopyAddresses then gives the output copy this same buffer.
+    TBranch *b_Jet_jetIdIn_ = nullptr;
+    UChar_t Jet_jetIdIn_[JETID_NJET_MAX];
+
     // Input branches we read ourselves for jet-ID recomputation
     std::vector<TBranch *> jetIdBranches_;
 
+    bool hasV12JetId_ = false;
     bool hasJetMultBranches_ = false;
     bool hasFatJetIdBranches_ = false;
     bool jetIdBranchesCreated_ = false;
@@ -161,7 +186,23 @@ class JetSelection : public ObjectSelection
         b_Jet_neMultiplicity_ = bind("Jet_neMultiplicity", Jet_neMultiplicity_);
         hasJetMultBranches_ = (b_Jet_chMultiplicity_ && b_Jet_neMultiplicity_);
 
-        b_FatJet_chHEF_          = bind("FatJet_chHEF",          FatJet_chHEF_);
+        // Official NanoAODv12: 2022/2023, no multiplicities, stored UChar_t Jet_jetId. Bound only
+        // then, so v15, v13 and v14 PFNano inputs (all with multiplicities) are untouched.
+        b_Jet_jetIdIn_ = nullptr;
+        hasV12JetId_ = false;
+        if (!hasJetMultBranches_ && (gconf.year == 2022 || gconf.year == 2023))
+        {
+            TLeaf *lf = tree->GetLeaf("Jet_jetId");
+            if (lf && std::string(lf->GetTypeName()) == "UChar_t")
+            {
+                b_Jet_jetIdIn_ = bind("Jet_jetId", Jet_jetIdIn_);
+                hasV12JetId_ = (b_Jet_jetIdIn_ != nullptr);
+            }
+        }
+        if (hasV12JetId_)
+            std::cout << ">>> JetId: official NanoAODv12 input (no multiplicities): Jet_jetId = stored ID with JME v12 correction; original kept as Jet_jetId_v12" << std::endl;
+
+        b_FatJet_chHEF_         = bind("FatJet_chHEF",          FatJet_chHEF_);
         b_FatJet_neHEF_          = bind("FatJet_neHEF",          FatJet_neHEF_);
         b_FatJet_chEmEF_         = bind("FatJet_chEmEF",         FatJet_chEmEF_);
         b_FatJet_neEmEF_         = bind("FatJet_neEmEF",         FatJet_neEmEF_);
@@ -173,9 +214,10 @@ class JetSelection : public ObjectSelection
                                 && b_FatJet_chMultiplicity_ && b_FatJet_neMultiplicity_);
 
         // Only create Jet_jetId/FatJet_jetId output branches if the input has the needed v15 branches
-        if (!jetIdBranchesCreated_ && (hasJetMultBranches_ || hasFatJetIdBranches_))
+        // (or, for AK4, the official NanoAODv12 stored ID)
+        if (!jetIdBranchesCreated_ && (hasJetMultBranches_ || hasV12JetId_ || hasFatJetIdBranches_))
         {
-            if (hasJetMultBranches_)
+            if (hasJetMultBranches_ || hasV12JetId_)
             {
                 arbusto.newVecBranch<float>("Jet_jetId");
             }
@@ -196,6 +238,18 @@ class JetSelection : public ObjectSelection
     // Compute Jet_jetId and FatJet_jetId using correctionlib and store in output branches
     void computeJetIds()
     {
+        // Official NanoAODv12 AK4: corrected stored ID (needs no JSON evaluator)
+        if (hasV12JetId_)
+        {
+            std::vector<float> jetIds;
+            unsigned int nJets = std::min(static_cast<unsigned int>(nt.nJet()), static_cast<unsigned int>(nt.Jet_eta().size()));
+            for (unsigned int i = 0; i < nJets; i++)
+            {
+                jetIds.push_back(correctedV12JetId(nt.Jet_eta().at(i), nt.Jet_neHEF().at(i), nt.Jet_neEmEF().at(i), Jet_jetIdIn_[i]));
+            }
+            arbusto.setVecLeaf<float>("Jet_jetId", jetIds);
+        }
+
         if (!jetIdEval_ || !jetIdEval_->isInitialized()) return;
 
         // Compute AK4 Jet_jetId
