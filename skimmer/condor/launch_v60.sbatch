@@ -5,7 +5,7 @@
 #SBATCH --partition=hpg-default
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
-#SBATCH --time=96:00:00
+#SBATCH --time=72:00:00
 #SBATCH --output=logs_v60/submit_v60.log
 #SBATCH --error=logs_v60/submit_v60.log
 
