@@ -72,6 +72,11 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #   python3 submit.py --samples run3_data_2026,run3_data_2223_v12,run3_bkg_2223_v12 --channels 4LepExtra --version v57 --pack-size 6 --cpus-per-subjob 1
 # See launch_v57.sbatch (dry-run gated). 251 datasets.
 
+# v58 (2026-12-10) -- ext1 extensions from v2 of the ZZZ request: 9 NanoAODv12 MC (TTLL_MLL-50 x4 = ~10x the ttZ base
+# statistics, TWZ Summer23, DY MLL-10to50 + MLL-50 Summer22/22EE), summed with v57's base samples. Linked into v54.
+#   python3 submit.py --samples run3_bkg_2223_v12_ext1 --channels 4LepExtra --version v58 --pack-size 6 --cpus-per-subjob 1
+# See launch_v58.sbatch (dry-run gated). 9 datasets.
+
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
 # channels. Duplicate-CRAB-task files dropped via v14_dedup.json (v14_dup_audit.py).
