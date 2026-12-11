@@ -10,10 +10,23 @@ void Arbusto::applyRenames(TTree* tree)
         TBranch* br = tree->GetBranch(ren.first);
         if (!br) continue;
         br->SetName(ren.second);
+        // Say so in the branch title (the NanoAOD doc string), so a reader can tell the
+        // renamed branch is the input's own value, not something the skimmer computed.
+        br->SetTitle(TString::Format("%s [original NanoAOD %s, renamed]", br->GetTitle(), ren.first.Data()));
         TObjArray* leaves = br->GetListOfLeaves();
         if (leaves && leaves->GetEntries() == 1)
         {
-            static_cast<TLeaf*>(leaves->At(0))->SetName(ren.second);
+            TLeaf* lf = static_cast<TLeaf*>(leaves->At(0));
+            lf->SetName(ren.second);
+            // The leaf title carries the name too ("Jet_jetId[nJet]") and is what TBrowser
+            // shows; renaming only the name left "Jet_jetId_v12" titled "Jet_jetId[nJet]".
+            // Swap the leading name and keep the "[nJet]" counter ROOT parses from it.
+            TString t = lf->GetTitle();
+            if (t == ren.first || t.BeginsWith(ren.first + "["))
+            {
+                t.Replace(0, ren.first.Length(), ren.second);
+                lf->SetTitle(t);
+            }
         }
     }
 }

@@ -81,6 +81,12 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 # binary 488b6172, which writes Jet_jetId for official v12 (stored ID + JME v12 correction). Replaces their v54 links.
 #   python3 submit.py --samples run3_data_2223_v12,run3_bkg_2223_v12,run3_bkg_2223_v12_ext1 --channels 4LepExtra --version v59 --pack-size 6 --cpus-per-subjob 1
 # See launch_v59.sbatch (dry-run gated). 216 datasets.
+#   -> v59 STOPPED 2026-12-11 at 382/748 and superseded by v60 (consistent Jet_jetId_v12 titles).
+
+# v60 (2026-12-11) -- v59's 216 official-NanoAODv12 datasets again, binary 88f7b517 (Arbusto rename also fixes the leaf
+# and branch titles). Replaces v57/v58's v12 links in v54.
+#   python3 submit.py --samples run3_data_2223_v12,run3_bkg_2223_v12,run3_bkg_2223_v12_ext1 --channels 4LepExtra --version v60 --pack-size 6 --cpus-per-subjob 1
+# See launch_v60.sbatch (dry-run gated). 216 datasets.
 
 # v51 (2026-11-07) — v14 PFNano samples added to the index AFTER v42 (2026-11-06 index):
 # QCD_Mu + W->lnu 4Jets MLNu x HT + Z->nunu 4Jets HT (bkg), MuonEG (data); all default
