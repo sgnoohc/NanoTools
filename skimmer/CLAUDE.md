@@ -388,11 +388,18 @@ Missing any one aborts every job at runtime.
   on `vvh_skimmer`. Found on the way, NOT fixed: on NanoAODv15 the Nano accessors `Electron_jetIdx`,
   `Electron_tightCharge`, `Muon_jetIdx` return wrong values (type mismatch) -- used only by the SS/ttH IDs and the
   unused `MVATTH`, not by the VVH IDs the skims use. Regenerating Nano.h from v15 would fix it.
-- **v57 2022/2023 (official NanoAODv12) has no recomputed `Jet_jetId`.** The JSON recipe needs
-  `Jet_{ch,ne}Multiplicity`, which official v12 lacks (PFNano had them). The original v12 ID is kept as
-  `Jet_jetId_v12` -- the one that accepts only 27-29% of |eta|>3 jets (vs 86% recomputed, log 2026-10-18).
-  Either the analysis applies JME's v12 fix from the stored fractions, or the skimmer gets a v12-specific ID.
-  Pending the user's decision; collaborator to be told.
+- **v57/v58 2022/2023 (official NanoAODv12) has no recomputed `Jet_jetId`** -- the JSON recipe needs
+  `Jet_{ch,ne}Multiplicity`, which official v12 lacks. The stored official ID is kept as `Jet_jetId_v12` and is
+  **nearly right** (measured 2026-12-10 on the same events in v42 PFNano vs v57, matched by lumi/event + dR<0.05:
+  ZZto4L 22EE 262k jets, 23BPix 1.58M jets, 2023D Muon data 357 jets; `local_zzz2223/jetid_compare*.log`):
+  tight bit = recomputed recipe on 99.8-99.95% of jets in every |eta| bin; with
+  `tight = (id&2) && (|eta|<=2.7 || (|eta|<=3.0 && Jet_neHEF<0.99) || (|eta|>3.0 && Jet_neEmEF<0.4))` it agrees on
+  99.93-100%. Its TightLepVeto bit is 0 for every |eta|>2.6 jet; `lepveto = tight && (|eta|>2.7 || (id&4))`
+  restores 98.9-100%. **The broken ID is PFNano's**, not official v12's: the v14 PFNano original (what v38/v40/v42/
+  v51/v56 store as `Jet_jetId_v12`) passes 21-34% of |eta|>3 jets vs 86-90% recomputed and is 5% off centrally --
+  the 27-29% of log 2026-10-18. **So `Jet_jetId_v12` means a different thing in v14 campaigns (broken, never use)
+  and in v57/v58 (official, usable with the correction above).** Decision pending: analysis-side correction vs a
+  v12 branch in the skimmer (re-run of v57's 2022/23 part + v58).
 - **`run3_sig` resolves to EMPTY file lists** since ~2026-12-10: SSH file discovery on `uaf-2.t2.ucsd.edu` fails
   with "REMOTE HOST IDENTIFICATION HAS CHANGED" (`~/.ssh/known_hosts` line 2). Not touched -- confirm the key
   rotation with UCSD before accepting it. Blocks any Summer24 private-signal campaign.
