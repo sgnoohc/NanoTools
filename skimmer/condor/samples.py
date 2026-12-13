@@ -9,7 +9,7 @@ import vbsvvh_v14
 from vbsvvh_vjets import nanoaodv15_run2_bkg_znunu_ht, nanoaodv15_run3_bkg_vjets_ht
 from vbsvvh_ellis import nanoaodv15_run2_bkg_zz4l_extra, nanoaodv15_run2_bkg_vg2l, nanoaodv15_run3_bkg_vg2l
 from vbsvvh_parking import nanoaodv15_run3_data_parking
-from vbsvvh_zzz2223 import nanoaodv12_run3_data_2223, nanoaodv12_run3_bkg_2223, nanoaodv12_run3_bkg_2223_ext1
+from vbsvvh_zzz2223 import nanoaodv12_run3_data_2223, nanoaodv12_run3_bkg_2223, nanoaodv12_run3_bkg_2223_ext1, nanoaodv12_run3_bkg_2223_zh4l
 
 
 # Temporary test group: just the new QCD-4Jets HT-100to200 Run3 Summer24 sample
@@ -135,6 +135,11 @@ SAMPLE_REGISTRY = {
     # ext1 extensions from v2 of the request: extra statistics, summed with the base samples (v58).
     "run3_bkg_2223_v12_ext1": {
         "samples": nanoaodv12_run3_bkg_2223_ext1,
+        "metadata": {"run": "Run3", "type": "Bkg", "nano": "v12"},
+    },
+    # ZH, H->ZZ->4L for the four 2022/2023 campaigns, missed in the original request (v61).
+    "run3_bkg_2223_v12_zh4l": {
+        "samples": nanoaodv12_run3_bkg_2223_zh4l,
         "metadata": {"run": "Run3", "type": "Bkg", "nano": "v12"},
     },
     "run3_bkg_ggzh4l": {

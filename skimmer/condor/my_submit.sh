@@ -94,3 +94,6 @@ python3 submit.py --samples run3_data_2025 --pack-size 12 --cpus-per-subjob 1 --
 #   python3 submit.py --samples v14_2022_bkg_since42,v14_2022EE_bkg_since42,v14_2023_bkg_since42,v14_2023BPix_bkg_since42,v14_2022_data_since42,v14_2022EE_data_since42,v14_2023_data_since42,v14_2023BPix_data_since42 \
 #       --version v51 --pack-size 6 --cpus-per-subjob 1
 # See launch_v51.sbatch (staging + dry-run gated). 994 tasks / 3792 jobs.
+# v61 (2026-12-13): ZH->ZZ->4L for the four 2022/2023 NanoAODv12 campaigns (collaborator follow-up), v60 setup, 4LepExtra.
+# sbatch launch_v61.sbatch  (= submit.py --samples run3_bkg_2223_v12_zh4l --channels 4LepExtra --version v61 --pack-size 6 --cpus-per-subjob 1)
+# sbatch watch_v61.sbatch   (auto-validates via validate_v61.sbatch)

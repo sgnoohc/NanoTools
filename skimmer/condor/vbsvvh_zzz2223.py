@@ -237,3 +237,14 @@ nanoaodv12_run3_bkg_2223_ext1 = [
     DBSSample(dataset="/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer22NanoAODv12-130X_mcRun3_2022_realistic_v5_ext1-v2/NANOAODSIM"),
     DBSSample(dataset="/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer22EENanoAODv12-130X_mcRun3_2022_realistic_postEE_v6_ext1-v2/NANOAODSIM"),
 ]
+
+# Follow-up to the request (collaborator, 2026-12-12): ZH, H->ZZ->4L for all four 2022/2023 campaigns, missed in the
+# original list. Two generators: Summer22/22EE = powheg2-minlo-HZJ + JHUGen v7.5.2, Summer23/23BPix = powheg + JHUGen
+# with a 4L filter. All VALID in DAS (2026-12-13). Not in nanoaodv12_run3_bkg_2223, so nothing overlaps. DAS also has
+# M-125p5 mass variations (not requested) and no gg->ZH with H->4L for 2022/2023 (v61, linked into v54).
+nanoaodv12_run3_bkg_2223_zh4l = [
+    DBSSample(dataset="/ZHto2Zto4L_M125_TuneCP5_13p6TeV_powheg2-minlo-HZJ-JHUGenV752-pythia8/Run3Summer22NanoAODv12-130X_mcRun3_2022_realistic_v5-v2/NANOAODSIM"),
+    DBSSample(dataset="/ZHto2Zto4L_M125_TuneCP5_13p6TeV_powheg2-minlo-HZJ-JHUGenV752-pythia8/Run3Summer22EENanoAODv12-130X_mcRun3_2022_realistic_postEE_v6-v2/NANOAODSIM"),
+    DBSSample(dataset="/ZH_Hto2Z_4LFilter_M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v2/NANOAODSIM"),
+    DBSSample(dataset="/ZH_Hto2Z_4LFilter_M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8/Run3Summer23BPixNanoAODv12-130X_mcRun3_2023_realistic_postBPix_v6-v2/NANOAODSIM"),
+]
